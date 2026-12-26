@@ -11,8 +11,8 @@ def run_crew(topic: str, target_audience: str, on_step) -> dict:
     has_web_search = bool(os.getenv("SERPER_API_KEY"))
     tools = []
     if has_web_search:
-        from crewai_tools import SerperDevTool
-        tools = [SerperDevTool()]
+        from backend.tools import SerperSearchTool
+        tools = [SerperSearchTool()]
 
     research_note = (
         "Use web search and include source URLs for material claims."
