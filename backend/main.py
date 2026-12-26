@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 load_dotenv()
+logger = logging.getLogger(__name__)
 app = FastAPI(title="Content Crew", version="2.0.0")
 jobs: dict[str, dict] = {}
 lock = threading.Lock()
@@ -35,7 +36,7 @@ def work(job_id: str, topic: str, target_audience: str):
         result = run_crew(topic, target_audience, lambda n: update_job(job_id, step=n))
         update_job(job_id, result=result, status="done", error=None)
     except Exception:
-        logging.exception("Crew run failed")
+        logger.exception("Crew run failed")
         update_job(job_id, status="failed", error="Generation failed. Check server logs and API keys.")
 
 
