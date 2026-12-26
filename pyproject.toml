@@ -3,7 +3,7 @@ name = "content-crew"
 version = "3.0.0"
 requires-python = ">=3.12"
 dependencies = [
-  "crewai>=1.0,<2",
+  "openai>=1.50",
   "fastapi",
   "uvicorn",
   "python-dotenv",
