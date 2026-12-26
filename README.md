@@ -28,6 +28,18 @@ The five specialist stages run sequentially, with each stage using the previous 
 - Shared job status through Vercel Runtime Cache, with a local in-process fallback for development.
 - Automated API tests, linting, frontend syntax validation and Docker build in GitHub Actions.
 
+## Visual design
+
+Content Crew uses a distinct forest-editorial visual identity rather than a generic dashboard palette:
+
+- Forest green and deep evergreen for primary navigation and emphasis.
+- Sage green accents with warm-paper / cream surfaces for a calm, editorial workspace.
+- Subtle topographic contour texture in the background.
+- Refined navigation, cards, buttons, status indicators and hover states.
+- Responsive layouts with light and dark theme support across the workspace.
+
+The visual refresh is CSS-focused and preserves the existing five-agent workflow, API endpoints and generation behavior.
+
 ## Architecture
 
 ```text
