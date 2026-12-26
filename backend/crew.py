@@ -8,6 +8,7 @@ from requests import RequestException
 from backend.tools import search_web
 
 STEPS = ["Research", "Strategy", "Writing", "Editing and fact-check", "SEO"]
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 def _ask_agent(
@@ -42,10 +43,10 @@ def run_crew(topic: str, target_audience: str, on_step: Callable[[int], None]) -
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not configured.")
 
-    model = os.getenv("MODEL", "gemini-2.5-flash").removeprefix("google/")
+    model = os.getenv("MODEL", DEFAULT_MODEL).removeprefix("google/")
     # Ignore a stale OpenAI model value left in existing Vercel project settings.
     if model.startswith("openai/"):
-        model = "gemini-2.5-flash"
+        model = DEFAULT_MODEL
 
     client = genai.Client(
         api_key=api_key,
