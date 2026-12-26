@@ -14,6 +14,8 @@ The five specialist stages run sequentially, with each stage using the previous 
 
 ## Features
 
+- Multi-page SaaS workspace with dedicated Overview, Content Studio, Agent Workflow, Report History and Settings pages.
+- Responsive dark sidebar navigation, light/dark theme, dashboard metrics, service health indicator and polished report workspace.
 - Topic and target-audience inputs.
 - Live five-step agent progress.
 - Separate research, strategy, article and SEO report views.
@@ -36,9 +38,13 @@ content_crew/
 │   ├── crew.py             # Five Gemini-powered specialist agent stages
 │   └── tools.py            # Serper web-search integration
 ├── frontend/
-│   ├── index.html          # Content studio UI
-│   ├── style.css           # Responsive design system
-│   └── script.js           # API integration and report interactions
+│   ├── index.html          # Workspace overview dashboard
+│   ├── studio.html         # Content generation and report workspace
+│   ├── agents.html         # Five-agent workflow and role details
+│   ├── history.html        # Browser-local report library
+│   ├── settings.html       # Provider configuration and API health guide
+│   ├── style.css           # Shared responsive SaaS design system
+│   └── script.js           # Shared navigation, dashboard and studio logic
 ├── tests/
 │   └── test_api.py         # API and job lifecycle tests
 ├── .github/workflows/
