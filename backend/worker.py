@@ -1,0 +1,33 @@
+import logging
+
+from vercel.queue import subscribe
+
+from backend.main import update_job
+from backend.crew import run_crew
+
+logger = logging.getLogger(__name__)
+
+
+@subscribe(topic="content-crew-generate")
+def process_generation(payload: dict[str, str]) -> None:
+    """Process one durable Vercel Queue message."""
+    job_id = payload["job_id"]
+    topic = payload["topic"]
+    audience = payload["target_audience"]
+    update_job(job_id, status="running")
+
+    try:
+        result = run_crew(
+            topic,
+            audience,
+            lambda step: update_job(job_id, step=step),
+        )
+        update_job(job_id, status="done", step=5, result=result, error=None)
+    except Exception:
+        logger.exception("Queued CrewAI generation failed for job %s", job_id)
+        update_job(
+            job_id,
+            status="failed",
+            error="Generation failed. Check server logs and configured API keys.",
+        )
+        raise
