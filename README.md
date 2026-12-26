@@ -1,6 +1,6 @@
 # Content Crew
 
-**An AI-powered research and content production studio built with CrewAI.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
+**An AI-powered research and content production studio with a five-agent sequential workflow, powered by the OpenAI API.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
 
 ## Product workflow
 
@@ -10,7 +10,7 @@
 4. **Editor & Fact-Checker Agent** — improves grammar and consistency, checks claims against the research brief, flags unsupported statements and preserves sources.
 5. **SEO Agent** — creates an SEO title, meta description, primary and secondary keywords, search intent, URL slug and suggested headings.
 
-The agents run sequentially so each specialist can use the previous agents' outputs.
+The five specialist stages run sequentially so each stage can use the previous stages' outputs.
 
 ## Features
 
@@ -21,7 +21,7 @@ The agents run sequentially so each specialist can use the previous agents' outp
 - Lightweight custom Serper integration to keep the serverless dependency bundle smaller.
 - Copy individual sections and download the complete report as Markdown.
 - Light/dark theme and browser-local recent report history.
-- FastAPI API with durable Vercel Queue processing for production jobs.
+- FastAPI API with durable Vercel Queue processing for production jobs.\n- Five specialist agent stages orchestrated through the OpenAI SDK to keep serverless bundles compact.
 - Shared job status through Vercel Runtime Cache, with a local in-process fallback for development.
 - Automated API tests, linting, frontend syntax validation and Docker build in GitHub Actions.
 
@@ -32,7 +32,7 @@ content_crew/
 ├── backend/
 │   ├── main.py             # FastAPI endpoints, queue producer and job status
 │   ├── worker.py           # Vercel Queue consumer for long-running generation
-│   └── crew.py             # Five CrewAI agents and sequential tasks
+│   ├── crew.py             # Five specialist agent stages and sequential orchestration\n│   └── tools.py            # Serper web-search integration
 ├── frontend/
 │   ├── index.html          # Content studio UI
 │   ├── style.css           # Responsive design system
@@ -50,7 +50,7 @@ content_crew/
 
 ## Deploy to Vercel
 
-This repository is configured as a single Vercel project: FastAPI serves the static frontend and API from the same origin, while Vercel Queues runs the five-agent workflow in a separate queue-triggered function.
+This repository is configured as a single Vercel project: FastAPI serves the API, Vercel serves the frontend assets, and Vercel Queues runs the five-agent workflow in a separate queue-triggered function. The five specialist roles are implemented as sequential OpenAI API calls rather than the full five-agent pipeline package because its dependency bundle exceeded Vercel's function-size limit.
 
 1. Import `Rohama789-blip/content_crew` into Vercel and keep the project root directory set to the repository root.
 2. Use the Python framework detection / FastAPI entrypoint from `pyproject.toml`.
