@@ -50,7 +50,7 @@ content_crew/
 
 ## Deploy to Vercel
 
-This repository is configured as a single Vercel project: FastAPI serves the API, Vercel serves the frontend assets, and Vercel Queues runs the five-agent workflow in a separate queue-triggered function. The five specialist roles are implemented as sequential OpenAI API calls rather than the full five-agent pipeline package because its dependency bundle exceeded Vercel's function-size limit.
+This repository is configured as a single Vercel project: FastAPI serves the API, Vercel serves the frontend assets, and Vercel Queues runs the five-agent workflow in a separate queue-triggered function. The five specialist roles are implemented as sequential OpenAI API calls rather than the full CrewAI dependency stack because its dependency bundle exceeded Vercel's function-size limit.
 
 1. Import `Rohama789-blip/content_crew` into Vercel and keep the project root directory set to the repository root.
 2. Use the Python framework detection / FastAPI entrypoint from `pyproject.toml`.
