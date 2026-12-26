@@ -1,5 +1,7 @@
 # Content Crew
 
+![CI](https://github.com/Rohama789-blip/content_crew/actions/workflows/ci-cd.yml/badge.svg)
+
 **An AI-powered research and content production platform built around a coordinated five-agent workflow.** Powered by Google Gemini 3.5 Flash-Lite, Content Crew transforms a topic into a structured, research-informed article with editorial review and SEO metadata.
 
 **Live Application:** [Launch Content Crew](https://content-crew-b27i9vn13-rohamakulsoom789-7163.vercel.app)
@@ -58,6 +60,31 @@ content_crew/
 ├── Dockerfile
 └── .env.example
 ```
+
+## Continuous integration and deployment
+
+The project uses **GitHub Actions** for continuous integration and **Vercel Git integration** for deployment.
+
+### CI workflow
+
+The workflow in `.github/workflows/ci-cd.yml` runs automatically on:
+- Pull requests targeting `main`.
+- Pushes to the `main` branch.
+
+Each run checks the codebase by:
+1. Installing project dependencies with Python 3.12.
+2. Running Ruff lint checks for the backend and tests.
+3. Executing the API test suite with pytest.
+4. Validating frontend JavaScript syntax with Node.js.
+5. Checking the Vercel configuration JSON.
+6. Building the Docker image.
+
+### Deployment
+
+Vercel is connected to the GitHub repository and manages deployments when changes are pushed to the configured branch. Pull requests can receive preview deployments, while changes merged into `main` are deployed to production according to the Vercel project settings.
+
+- **Production:** [Open live application](https://content-crew-b27i9vn13-rohamakulsoom789-7163.vercel.app)
+- **Workflow runs:** [GitHub Actions](https://github.com/Rohama789-blip/content_crew/actions)
 
 ## Deploy to Vercel
 
