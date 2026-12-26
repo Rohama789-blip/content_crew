@@ -8,11 +8,15 @@ client = TestClient(main.app)
 
 
 def test_health():
-    assert client.get("/api/health").json() == {"status": "ok"}
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
 
 
 def test_frontend_is_served():
-    assert "Content Crew" in client.get("/").text
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "Content Crew" in response.text
 
 
 def test_short_topic_rejected():
@@ -20,11 +24,27 @@ def test_short_topic_rejected():
 
 
 def test_generate_flow(monkeypatch):
-    monkeypatch.setattr(main, "run_crew", lambda topic, on_step: {"article": topic})
-    job_id = client.post("/api/generate", json={"topic": "AI in Healthcare"}).json()["id"]
+    def fake_crew(topic, target_audience, on_step):
+        on_step(1)
+        return {"article": topic, "target_audience": target_audience}
+
+    monkeypatch.setattr(main, "run_crew", fake_crew)
+    response = client.post(
+        "/api/generate",
+        json={"topic": "AI in Healthcare", "target_audience": "Healthcare professionals"},
+    )
+    assert response.status_code == 202
+    job_id = response.json()["id"]
     for _ in range(50):
         job = client.get(f"/api/jobs/{job_id}").json()
         if job["status"] != "running":
             break
         time.sleep(0.05)
-    assert job["result"] == {"article": "AI in Healthcare"}
+    assert job["status"] == "done"
+    assert job["step"] == 1
+    assert job["result"]["article"] == "AI in Healthcare"
+    assert job["result"]["target_audience"] == "Healthcare professionals"
+
+
+def test_unknown_job_returns_404():
+    assert client.get("/api/jobs/not-a-real-job").status_code == 404
