@@ -1,4 +1,4 @@
-name: CI/CD
+name: CI
 
 on:
   pull_request:
@@ -33,19 +33,7 @@ jobs:
         run: python -m pytest -q
       - name: Validate frontend JavaScript
         run: node --check frontend/script.js
+      - name: Validate Vercel configuration
+        run: python -m json.tool vercel.json > /dev/null
       - name: Build Docker image
         run: docker build -t content-crew .
-
-  deploy:
-    name: Deploy approved main update
-    needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Trigger Render deployment
-        env:
-          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-        run: |
-          test -n "$RENDER_DEPLOY_HOOK"
-          curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK"

@@ -1,6 +1,6 @@
 # Content Crew
 
-**An AI-powered research and content production studio built with CrewAI.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
+**An AI-powered research and content production studio with a five-agent sequential workflow, powered by the OpenAI API.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
 
 ## Product workflow
 
@@ -10,7 +10,7 @@
 4. **Editor & Fact-Checker Agent** — improves grammar and consistency, checks claims against the research brief, flags unsupported statements and preserves sources.
 5. **SEO Agent** — creates an SEO title, meta description, primary and secondary keywords, search intent, URL slug and suggested headings.
 
-The agents run sequentially so each specialist can use the previous agents' outputs.
+The five specialist stages run sequentially so each stage can use the previous stages' outputs.
 
 ## Features
 
@@ -18,9 +18,11 @@ The agents run sequentially so each specialist can use the previous agents' outp
 - Live five-step agent progress.
 - Separate research, strategy, article and SEO report views.
 - Source-aware research workflow and explicit verification warning when web search is not configured.
+- Lightweight custom Serper integration to keep the serverless dependency bundle smaller.
 - Copy individual sections and download the complete report as Markdown.
 - Light/dark theme and browser-local recent report history.
-- FastAPI health endpoint and asynchronous generation job status.
+- FastAPI API with durable Vercel Queue processing for production jobs.\n- Five specialist agent stages orchestrated through the OpenAI SDK to keep serverless bundles compact.
+- Shared job status through Vercel Runtime Cache, with a local in-process fallback for development.
 - Automated API tests, linting, frontend syntax validation and Docker build in GitHub Actions.
 
 ## Architecture
@@ -28,8 +30,9 @@ The agents run sequentially so each specialist can use the previous agents' outp
 ```text
 content_crew/
 ├── backend/
-│   ├── main.py             # FastAPI endpoints and background job lifecycle
-│   └── crew.py             # Five CrewAI agents and sequential tasks
+│   ├── main.py             # FastAPI endpoints, queue producer and job status
+│   ├── worker.py           # Vercel Queue consumer for long-running generation
+│   ├── crew.py             # Five specialist agent stages and sequential orchestration\n│   └── tools.py            # Serper web-search integration
 ├── frontend/
 │   ├── index.html          # Content studio UI
 │   ├── style.css           # Responsive design system
@@ -37,24 +40,41 @@ content_crew/
 ├── tests/
 │   └── test_api.py         # API and job lifecycle tests
 ├── .github/workflows/
-│   └── ci-cd.yml           # Pull request checks and production deployment
-├── Dockerfile
+│   └── ci-cd.yml           # Pull request and main-branch quality checks
+├── pyproject.toml          # Python dependencies and Vercel subscriber
+├── vercel.json             # Vercel function duration configuration
 ├── requirements.txt
+├── Dockerfile
 └── .env.example
 ```
 
-## Run locally
+## Deploy to Vercel
 
-Python 3.10–3.13 is recommended.
+This repository is configured as a single Vercel project: FastAPI serves the API, Vercel serves the frontend assets, and Vercel Queues runs the five-agent workflow in a separate queue-triggered function. The five specialist roles are implemented as sequential OpenAI API calls rather than the full CrewAI dependency stack because its dependency bundle exceeded Vercel's function-size limit.
+
+1. Import `Rohama789-blip/content_crew` into Vercel and keep the project root directory set to the repository root.
+2. Use the Python framework detection / FastAPI entrypoint from `pyproject.toml`.
+3. Add these environment variables for Production and Preview:
+   - `MODEL` — defaults to `openai/gpt-4o-mini`.
+   - `OPENAI_API_KEY` — required by the configured model provider.
+   - `SERPER_API_KEY` — optional; enables independent web search for research.
+4. Deploy the project. Vercel Queues must be enabled for the team/project and the Python subscriber declared in `pyproject.toml`.
+5. Verify `/api/health`, submit a test topic, and confirm the job reaches `done`.
+
+The API returns a job ID immediately. The frontend polls `/api/jobs/{job_id}` while the queue consumer performs the five-agent workflow. Production does not rely on a request-scoped background thread.
+
+### Local development
+
+The local fallback uses FastAPI BackgroundTasks and an in-process job dictionary so the project remains easy to run without Vercel credentials. This fallback is for development only; it is not the production job architecture.
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # Git Bash / macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create a `.env` file from `.env.example` and configure your model provider:
+Create a `.env` file from `.env.example`:
 
 ```env
 MODEL=openai/gpt-4o-mini
@@ -70,7 +90,7 @@ uvicorn backend.main:app --reload
 
 Open [http://localhost:8000](http://localhost:8000). Health check: [http://localhost:8000/api/health](http://localhost:8000/api/health).
 
-### Research and verification
+## Research and verification
 
 - `SERPER_API_KEY` enables the Serper search tool for the Research Agent and Editor.
 - Without it, the crew can still generate a report using model knowledge, but the UI and report explicitly warn that web research was not independently verified.
@@ -82,44 +102,18 @@ Open [http://localhost:8000](http://localhost:8000). Health check: [http://local
 ruff check backend tests
 python -m pytest -q
 node --check frontend/script.js
+python -m json.tool vercel.json
 docker build -t content-crew .
 ```
 
-## CI/CD: GitHub Actions + Render
-
-The workflow in `.github/workflows/ci-cd.yml` runs for pull requests targeting `main` and for pushes to `main`.
-
-**Pull request checks**
-- Install Python dependencies.
-- Run Ruff lint checks.
-- Run API tests.
-- Validate frontend JavaScript syntax.
-- Build the Docker image.
-
-**Production deployment**
-- A push to `main` triggers deployment only after the test/build job succeeds.
-- The deploy job uses the GitHub Actions `production` environment.
-- Configure required reviewers on that environment to require a human approval before the deployment job runs.
-- Add a Render Deploy Hook as the repository secret `RENDER_DEPLOY_HOOK`.
-- Create a Render Docker web service for this repository and disable Render's independent auto-deploy so GitHub Actions remains the deployment gate.
-
-### Recommended repository protection
-
-In GitHub, open **Settings → Branches → Add branch protection rule** for `main`:
-- Require a pull request before merging.
-- Require the CI test job to pass.
-- Require at least one approval.
-- Dismiss stale approvals when new commits are pushed.
-- Restrict direct pushes to `main`.
-
-In **Settings → Environments → production**, add required reviewers. This makes the deployment approval explicit rather than relying on an optional manual convention.
+GitHub Actions runs these checks on pull requests to `main` and pushes to `main`. Vercel Git integration handles deployments independently after the repository is linked to a Vercel project.
 
 ## API
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/health` | Service health and version |
-| POST | `/api/generate` | Start a report generation job |
+| POST | `/api/generate` | Enqueue a report generation job |
 | GET | `/api/jobs/{job_id}` | Read progress, status or result |
 
 Example request:
@@ -131,12 +125,13 @@ Example request:
 }
 ```
 
-## Current limitations
+## Operational notes
 
-- Job state is held in process memory and is lost when the server restarts; use Redis or a persistent task queue for multi-instance production deployments.
+- Vercel Queue delivery is at-least-once; the worker should be treated as an idempotent consumer.
+- Job status is retained in Vercel Runtime Cache for up to 24 hours; expired jobs return 404.
 - Recent reports are stored in the current browser's local storage, not in a user account.
 - Authentication and per-user rate limiting are not included; do not expose an unrestricted public endpoint.
-- Model and search API usage may incur provider charges.
+- Model and search API usage may incur provider charges. Vercel plan limits and queue availability also apply.
 - Generated content requires human review before publication.
 
 ## License
