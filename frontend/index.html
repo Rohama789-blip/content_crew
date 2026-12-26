@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content Crew · From topic to article</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><span>CC</span> Content Crew</a>
+  <a href="#workspace">Create</a><a href="#recent">Recent</a>
+  <button id="theme" class="ghost" type="button">Dark mode</button>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Research and write an article <em>from one topic.</em></h1>
+      <p class="lead">Five AI agents research, plan, write, check and optimize. You review the result.</p>
+      <form id="form">
+        <label for="topic">Your topic</label>
+        <textarea id="topic" rows="2" required minlength="5" maxlength="200" placeholder="Impact of Artificial Intelligence in Healthcare"></textarea>
+        <button id="go">Generate report</button>
+      </form>
+      <div class="chips" id="chips">
+        <button type="button">AI in healthcare</button>
+        <button type="button">Solar energy in Pakistan</button>
+        <button type="button">Remote work and productivity</button>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="panel-head"><b>Your crew</b><span id="timer">Ready</span></div>
+      <div class="bar"><i id="fill"></i></div>
+      <ol id="steps">
+        <li><b>Research Agent</b><small>Collects key findings</small></li>
+        <li><b>Content Strategist</b><small>Outlines for your audience</small></li>
+        <li><b>Content Writer</b><small>Drafts the article</small></li>
+        <li><b>Editor and Fact-Checker</b><small>Reviews clarity and claims</small></li>
+        <li><b>SEO Agent</b><small>Titles, keywords and headings</small></li>
+      </ol>
+    </aside>
+  </section>
+  <p id="message" role="status"></p>
+  <section id="workspace">
+    <div id="empty" class="card">Your report will appear here. Enter a topic to start.</div>
+    <div id="report" class="card" hidden>
+      <div class="toolbar">
+        <button class="tab" data-key="article">Article</button>
+        <button class="tab" data-key="seo">SEO</button>
+        <button class="tab" data-key="outline">Outline</button>
+        <button class="tab" data-key="research">Research</button>
+        <span id="words"></span>
+        <button class="ghost" id="copy">Copy</button>
+        <button class="ghost" id="download">Download</button>
+      </div>
+      <article id="output"></article>
+    </div>
+  </section>
+  <section id="recent">
+    <h2>Recent reports</h2>
+    <p class="muted">Saved in this browser only.</p>
+    <div id="history" class="grid"></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
