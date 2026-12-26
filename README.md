@@ -1,6 +1,9 @@
 # Content Crew
 
-**An AI-powered research and content production studio with a five-agent sequential workflow, powered by Google Gemini 3.5 Flash-Lite.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
+**An AI-powered research and content production platform built around a coordinated five-agent workflow.** Powered by Google Gemini 3.5 Flash-Lite, Content Crew transforms a topic into a structured, research-informed article with editorial review and SEO metadata.
+
+**Live Application:** [Launch Content Crew](https://content-crew-b27i9vn13-rohamakulsoom789-7163.vercel.app)
+
 
 ## Product workflow
 
@@ -27,18 +30,6 @@ The five specialist stages run sequentially, with each stage using the previous 
 - Gemini-powered specialist agents using the Google Gen AI SDK.
 - Shared job status through Vercel Runtime Cache, with a local in-process fallback for development.
 - Automated API tests, linting, frontend syntax validation and Docker build in GitHub Actions.
-
-## Visual design
-
-Content Crew uses a distinct forest-editorial visual identity rather than a generic dashboard palette:
-
-- Forest green and deep evergreen for primary navigation and emphasis.
-- Sage green accents with warm-paper / cream surfaces for a calm, editorial workspace.
-- Subtle topographic contour texture in the background.
-- Refined navigation, cards, buttons, status indicators and hover states.
-- Responsive layouts with light and dark theme support across the workspace.
-
-The visual refresh is CSS-focused and preserves the existing five-agent workflow, API endpoints and generation behavior.
 
 ## Architecture
 
