@@ -14,7 +14,10 @@ def process_generation(payload: dict[str, str]) -> None:
     job_id = payload["job_id"]
     topic = payload["topic"]
     audience = payload["target_audience"]
-    existing = get_job(job_id)\n    if existing and existing.get("status") == "done":\n        return\n    update_job(job_id, status="running")
+    existing = get_job(job_id)
+    if existing and existing.get("status") == "done":
+        return
+    update_job(job_id, status="running")
 
     try:
         result = run_crew(
