@@ -1,6 +1,6 @@
 # Content Crew
 
-**An AI-powered research and content production studio with a five-agent sequential workflow, powered by the OpenAI API.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
+**An AI-powered research and content production studio with a five-agent sequential workflow, powered by Google Gemini 3.5 Flash-Lite.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
 
 ## Product workflow
 
@@ -10,7 +10,7 @@
 4. **Editor & Fact-Checker Agent** — improves grammar and consistency, checks claims against the research brief, flags unsupported statements and preserves sources.
 5. **SEO Agent** — creates an SEO title, meta description, primary and secondary keywords, search intent, URL slug and suggested headings.
 
-The five specialist stages run sequentially so each stage can use the previous stages' outputs.
+The five specialist stages run sequentially, with each stage using the previous stages' outputs. All five stages use the Google Gemini API with the `gemini-3.5-flash-lite` model by default.
 
 ## Features
 
@@ -21,7 +21,8 @@ The five specialist stages run sequentially so each stage can use the previous s
 - Lightweight custom Serper integration to keep the serverless dependency bundle smaller.
 - Copy individual sections and download the complete report as Markdown.
 - Light/dark theme and browser-local recent report history.
-- FastAPI API with durable Vercel Queue processing for production jobs.\n- Five specialist agent stages orchestrated through the OpenAI SDK to keep serverless bundles compact.
+- FastAPI API with durable Vercel Queue processing for production jobs.
+- Gemini-powered specialist agents using the Google Gen AI SDK.
 - Shared job status through Vercel Runtime Cache, with a local in-process fallback for development.
 - Automated API tests, linting, frontend syntax validation and Docker build in GitHub Actions.
 
@@ -32,7 +33,8 @@ content_crew/
 ├── backend/
 │   ├── main.py             # FastAPI endpoints, queue producer and job status
 │   ├── worker.py           # Vercel Queue consumer for long-running generation
-│   ├── crew.py             # Five specialist agent stages and sequential orchestration\n│   └── tools.py            # Serper web-search integration
+│   ├── crew.py             # Five Gemini-powered specialist agent stages
+│   └── tools.py            # Serper web-search integration
 ├── frontend/
 │   ├── index.html          # Content studio UI
 │   ├── style.css           # Responsive design system
@@ -50,20 +52,20 @@ content_crew/
 
 ## Deploy to Vercel
 
-This repository is configured as a single Vercel project: FastAPI serves the API, Vercel serves the frontend assets, and Vercel Queues runs the five-agent workflow in a separate queue-triggered function. The five specialist roles are implemented as sequential OpenAI API calls rather than the full CrewAI dependency stack because its dependency bundle exceeded Vercel's function-size limit.
+This repository is configured as a single Vercel project: FastAPI serves the API, Vercel serves the frontend assets, and Vercel Queues runs the five-agent workflow in a separate queue-triggered function.
 
 1. Import `Rohama789-blip/content_crew` into Vercel and keep the project root directory set to the repository root.
 2. Use the Python framework detection / FastAPI entrypoint from `pyproject.toml`.
 3. Add these environment variables for Production and Preview:
-   - `MODEL` — defaults to `openai/gpt-4o-mini`.
-   - `OPENAI_API_KEY` — required by the configured model provider.
+   - `MODEL` — defaults to `gemini-3.5-flash-lite`.
+   - `GEMINI_API_KEY` — required for Gemini content generation.
    - `SERPER_API_KEY` — optional; enables independent web search for research.
 4. Deploy the project. Vercel Queues must be enabled for the team/project and the Python subscriber declared in `pyproject.toml`.
 5. Verify `/api/health`, submit a test topic, and confirm the job reaches `done`.
 
 The API returns a job ID immediately. The frontend polls `/api/jobs/{job_id}` while the queue consumer performs the five-agent workflow. Production does not rely on a request-scoped background thread.
 
-### Local development
+## Local development
 
 The local fallback uses FastAPI BackgroundTasks and an in-process job dictionary so the project remains easy to run without Vercel credentials. This fallback is for development only; it is not the production job architecture.
 
@@ -77,8 +79,8 @@ pip install -r requirements.txt
 Create a `.env` file from `.env.example`:
 
 ```env
-MODEL=openai/gpt-4o-mini
-OPENAI_API_KEY=your_openai_api_key
+MODEL=gemini-3.5-flash-lite
+GEMINI_API_KEY=your_gemini_api_key
 SERPER_API_KEY=your_serper_api_key
 ```
 
@@ -92,8 +94,8 @@ Open [http://localhost:8000](http://localhost:8000). Health check: [http://local
 
 ## Research and verification
 
-- `SERPER_API_KEY` enables the Serper search tool for the Research Agent and Editor.
-- Without it, the crew can still generate a report using model knowledge, but the UI and report explicitly warn that web research was not independently verified.
+- `SERPER_API_KEY` enables the Serper search tool for the Research Agent.
+- Without it, the crew can still generate a report using Gemini model knowledge, but the report explicitly warns that web research was not independently verified.
 - Always open and review source links before publishing. AI-generated research is not a substitute for primary-source verification.
 
 ## Tests and quality checks
@@ -131,7 +133,7 @@ Example request:
 - Job status is retained in Vercel Runtime Cache for up to 24 hours; expired jobs return 404.
 - Recent reports are stored in the current browser's local storage, not in a user account.
 - Authentication and per-user rate limiting are not included; do not expose an unrestricted public endpoint.
-- Model and search API usage may incur provider charges. Vercel plan limits and queue availability also apply.
+- Gemini and search API usage may incur provider charges. Vercel plan limits and queue availability also apply.
 - Generated content requires human review before publication.
 
 ## License
