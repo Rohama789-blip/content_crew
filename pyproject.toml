@@ -1,0 +1,19 @@
+[project]
+name = "content-crew"
+version = "3.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "crewai[tools]>=1.0,<2",
+  "fastapi",
+  "uvicorn",
+  "python-dotenv",
+  "pydantic>=2",
+  "vercel",
+  "vercel-queue",
+]
+
+[tool.vercel]
+entrypoint = "backend.main:app"
+
+[[tool.vercel.subscribers]]
+entrypoint = "backend.worker"
