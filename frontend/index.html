@@ -3,65 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Content Crew · From topic to article</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="Research, plan, write, fact-check and optimize content with five collaborating AI agents.">
+<title>Content Crew · AI Research & Content Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#"><span>CC</span> Content Crew</a>
-  <a href="#workspace">Create</a><a href="#recent">Recent</a>
+  <nav aria-label="Main navigation"><a href="#workspace">Studio</a><a href="#crew">AI crew</a><a href="#recent">History</a></nav>
   <button id="theme" class="ghost" type="button">Dark mode</button>
 </header>
 <main>
   <section class="hero">
-    <div>
-      <h1>Research and write an article <em>from one topic.</em></h1>
-      <p class="lead">Five AI agents research, plan, write, check and optimize. You review the result.</p>
+    <div class="intro">
+      <p class="eyebrow">MULTI-AGENT CONTENT INTELLIGENCE</p>
+      <h1>From a single topic to <em>publication-ready content.</em></h1>
+      <p class="lead">Five specialist AI agents research, strategize, write, fact-check and optimize your next article — in one coordinated workflow.</p>
       <form id="form">
-        <label for="topic">Your topic</label>
+        <label for="topic">What should your crew research?</label>
         <textarea id="topic" rows="2" required minlength="5" maxlength="200" placeholder="Impact of Artificial Intelligence in Healthcare"></textarea>
-        <button id="go">Generate report</button>
+        <label for="audience">Who are you writing for?</label>
+        <input id="audience" type="text" maxlength="120" value="General audience" placeholder="e.g. Healthcare professionals, founders, students">
+        <button id="go" type="submit">Generate content report <span aria-hidden="true">→</span></button>
       </form>
-      <div class="chips" id="chips">
+      <div class="chips" id="chips" aria-label="Topic suggestions">
         <button type="button">AI in healthcare</button>
         <button type="button">Solar energy in Pakistan</button>
         <button type="button">Remote work and productivity</button>
       </div>
     </div>
-    <aside class="panel">
-      <div class="panel-head"><b>Your crew</b><span id="timer">Ready</span></div>
+    <aside class="panel" id="crew">
+      <div class="panel-head"><div><b>Your AI crew</b><small>Sequential specialist workflow</small></div><span id="timer">Ready</span></div>
       <div class="bar"><i id="fill"></i></div>
       <ol id="steps">
-        <li><b>Research Agent</b><small>Collects key findings</small></li>
-        <li><b>Content Strategist</b><small>Outlines for your audience</small></li>
-        <li><b>Content Writer</b><small>Drafts the article</small></li>
-        <li><b>Editor and Fact-Checker</b><small>Reviews clarity and claims</small></li>
-        <li><b>SEO Agent</b><small>Titles, keywords and headings</small></li>
+        <li><span class="step-no">01</span><div><b>Research Agent</b><small>Evidence, sources & key findings</small></div></li>
+        <li><span class="step-no">02</span><div><b>Content Strategist</b><small>Audience, angle & outline</small></div></li>
+        <li><span class="step-no">03</span><div><b>Content Writer</b><small>Structured long-form article</small></div></li>
+        <li><span class="step-no">04</span><div><b>Editor & Fact-Checker</b><small>Clarity, consistency & claim review</small></div></li>
+        <li><span class="step-no">05</span><div><b>SEO Agent</b><small>Metadata, keywords & headings</small></div></li>
       </ol>
+      <p class="panel-foot">Human review is recommended before publishing.</p>
     </aside>
   </section>
-  <p id="message" role="status"></p>
-  <section id="workspace">
-    <div id="empty" class="card">Your report will appear here. Enter a topic to start.</div>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="workspace" class="workspace">
+    <div id="empty" class="card empty"><span class="empty-icon">✦</span><h2>Your content workspace</h2><p>Your research brief, article, outline and SEO report will appear here after generation.</p></div>
     <div id="report" class="card" hidden>
+      <div class="report-head"><div><p class="eyebrow">GENERATED CONTENT REPORT</p><h2 id="report-title">Your report</h2><p id="quality-note" class="muted"></p></div><span class="report-tag">5-agent workflow</span></div>
       <div class="toolbar">
-        <button class="tab" data-key="article">Article</button>
-        <button class="tab" data-key="seo">SEO</button>
-        <button class="tab" data-key="outline">Outline</button>
-        <button class="tab" data-key="research">Research</button>
+        <button class="tab" data-key="article" type="button">Article</button>
+        <button class="tab" data-key="seo" type="button">SEO report</button>
+        <button class="tab" data-key="outline" type="button">Strategy</button>
+        <button class="tab" data-key="research" type="button">Research</button>
         <span id="words"></span>
-        <button class="ghost" id="copy">Copy</button>
-        <button class="ghost" id="download">Download</button>
+        <button class="ghost" id="copy" type="button">Copy section</button>
+        <button class="ghost" id="download" type="button">Download report</button>
       </div>
       <article id="output"></article>
     </div>
   </section>
-  <section id="recent">
-    <h2>Recent reports</h2>
-    <p class="muted">Saved in this browser only.</p>
+  <section id="recent" class="recent">
+    <div><p class="eyebrow">YOUR WORKSPACE</p><h2>Recent reports</h2><p class="muted">Saved locally in this browser.</p></div>
     <div id="history" class="grid"></div>
   </section>
+  <footer><span>Content Crew</span><span>Research responsibly. Review before publishing.</span></footer>
 </main>
 <script src="script.js"></script>
 </body>

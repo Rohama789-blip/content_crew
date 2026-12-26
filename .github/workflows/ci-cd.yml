@@ -1,28 +1,51 @@
 name: CI/CD
+
 on:
   pull_request:
+    branches: [main]
   push:
     branches: [main]
+
 permissions:
   contents: read
+
+concurrency:
+  group: content-crew-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    name: Test and build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt
-      - run: ruff check backend tests
-      - run: python -m pytest -q
-      - run: node --check frontend/script.js
-      - run: docker build -t content-crew .
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Lint Python
+        run: ruff check backend tests
+      - name: Run API tests
+        run: python -m pytest -q
+      - name: Validate frontend JavaScript
+        run: node --check frontend/script.js
+      - name: Build Docker image
+        run: docker build -t content-crew .
+
   deploy:
+    name: Deploy approved main update
     needs: test
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - run: curl --fail -X POST "$HOOK"
+      - name: Trigger Render deployment
         env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$RENDER_DEPLOY_HOOK"
+          curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK"
