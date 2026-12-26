@@ -25,7 +25,7 @@ def process_generation(payload: dict[str, str]) -> None:
             audience,
             lambda step: update_job(job_id, step=step),
         )
-        update_job(job_id, status="done", step=5, result=result, error=None)
+        update_job(job_id, status="done", result=result, error=None)
     except Exception:
         logger.exception("Queued five-agent generation failed for job %s", job_id)
         update_job(
