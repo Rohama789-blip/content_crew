@@ -18,6 +18,7 @@ The agents run sequentially so each specialist can use the previous agents' outp
 - Live five-step agent progress.
 - Separate research, strategy, article and SEO report views.
 - Source-aware research workflow and explicit verification warning when web search is not configured.
+- Lightweight custom Serper integration to keep the serverless dependency bundle smaller.
 - Copy individual sections and download the complete report as Markdown.
 - Light/dark theme and browser-local recent report history.
 - FastAPI API with durable Vercel Queue processing for production jobs.
