@@ -1,9 +1,9 @@
 [project]
 name = "content-crew"
-version = "3.0.0"
+version = "3.1.0"
 requires-python = ">=3.12"
 dependencies = [
-  "openai>=1.50",
+  "google-genai>=1.0.0",
   "fastapi",
   "uvicorn",
   "python-dotenv",
