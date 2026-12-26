@@ -1,8 +1,9 @@
 import logging
 
+from vercel.queue import subscribe
+
 from backend.crew import run_crew
 from backend.main import update_job
-from vercel.queue import subscribe
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +24,7 @@ def process_generation(payload: dict[str, str]) -> None:
         )
         update_job(job_id, status="done", step=5, result=result, error=None)
     except Exception:
-        logger.exception("Queued CrewAI generation failed for job %s", job_id)
+        logger.exception("Queued five-agent generation failed for job %s", job_id)
         update_job(
             job_id,
             status="failed",
