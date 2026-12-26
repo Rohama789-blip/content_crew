@@ -3,6 +3,8 @@ fastapi
 uvicorn
 python-dotenv
 pydantic>=2
+vercel
+vercel-queue
 pytest
 httpx
 ruff
