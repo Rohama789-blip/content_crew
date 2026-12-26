@@ -14,7 +14,7 @@ def _ask_agent(client: OpenAI, model: str, role: str, instructions: str, context
         model=model,
         temperature=0.3,
         max_completion_tokens=max_tokens,
-        timeout=55.0,
+        timeout=45.0,
         messages=[
             {
                 "role": "system",
