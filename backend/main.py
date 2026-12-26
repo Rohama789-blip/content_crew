@@ -78,7 +78,7 @@ def work(job_id: str, topic: str, target_audience: str) -> None:
     update_job(job_id, status="running")
     try:
         result = run_crew(topic, target_audience, lambda n: update_job(job_id, step=n))
-        update_job(job_id, result=result, status="done", error=None, step=5)
+        update_job(job_id, result=result, status="done", error=None)
     except Exception:
         logger.exception("Crew run failed")
         update_job(
