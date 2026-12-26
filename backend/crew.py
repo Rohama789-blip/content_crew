@@ -2,6 +2,7 @@ import os
 from collections.abc import Callable
 
 from openai import OpenAI
+from requests import RequestException
 
 from backend.tools import search_web
 
@@ -49,7 +50,7 @@ def run_crew(topic: str, target_audience: str, on_step: Callable[[int], None]) -
         try:
             research_sources = search_web(topic)
             research_mode = "web_search"
-        except Exception as exc:
+        except (RequestException, ValueError) as exc:
             research_sources = (
                 "Live web search failed. Do not invent citations or imply independent "
                 f"verification. Search error: {type(exc).__name__}."
