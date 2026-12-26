@@ -43,6 +43,10 @@ def run_crew(topic: str, target_audience: str, on_step: Callable[[int], None]) -
         raise RuntimeError("GEMINI_API_KEY is not configured.")
 
     model = os.getenv("MODEL", "gemini-2.5-flash").removeprefix("google/")
+    # Ignore a stale OpenAI model value left in existing Vercel project settings.
+    if model.startswith("openai/"):
+        model = "gemini-2.5-flash"
+
     client = genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(timeout=45_000),
