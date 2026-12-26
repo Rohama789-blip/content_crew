@@ -1,6 +1,6 @@
 # Content Crew
 
-**An AI-powered research and content production studio with a five-agent sequential workflow, powered by Google Gemini.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
+**An AI-powered research and content production studio with a five-agent sequential workflow, powered by Google Gemini 3.5 Flash-Lite.** Enter a topic and five specialist agents collaborate to research evidence, define the audience and article strategy, write a draft, review factual claims, and prepare SEO metadata.
 
 ## Product workflow
 
@@ -10,7 +10,7 @@
 4. **Editor & Fact-Checker Agent** — improves grammar and consistency, checks claims against the research brief, flags unsupported statements and preserves sources.
 5. **SEO Agent** — creates an SEO title, meta description, primary and secondary keywords, search intent, URL slug and suggested headings.
 
-The five specialist stages run sequentially, with each stage using the previous stages' outputs. All five stages use the Google Gemini API.
+The five specialist stages run sequentially, with each stage using the previous stages' outputs. All five stages use the Google Gemini API with the `gemini-3.5-flash-lite` model by default.
 
 ## Features
 
@@ -57,7 +57,7 @@ This repository is configured as a single Vercel project: FastAPI serves the API
 1. Import `Rohama789-blip/content_crew` into Vercel and keep the project root directory set to the repository root.
 2. Use the Python framework detection / FastAPI entrypoint from `pyproject.toml`.
 3. Add these environment variables for Production and Preview:
-   - `MODEL` — defaults to `gemini-2.5-flash`.
+   - `MODEL` — defaults to `gemini-3.5-flash-lite`.
    - `GEMINI_API_KEY` — required for Gemini content generation.
    - `SERPER_API_KEY` — optional; enables independent web search for research.
 4. Deploy the project. Vercel Queues must be enabled for the team/project and the Python subscriber declared in `pyproject.toml`.
@@ -79,7 +79,7 @@ pip install -r requirements.txt
 Create a `.env` file from `.env.example`:
 
 ```env
-MODEL=gemini-2.5-flash
+MODEL=gemini-3.5-flash-lite
 GEMINI_API_KEY=your_gemini_api_key
 SERPER_API_KEY=your_serper_api_key
 ```
