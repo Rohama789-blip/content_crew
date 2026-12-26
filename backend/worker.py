@@ -1,9 +1,8 @@
 import logging
 
-from vercel.queue import subscribe
-
-from backend.main import update_job
 from backend.crew import run_crew
+from backend.main import update_job
+from vercel.queue import subscribe
 
 logger = logging.getLogger(__name__)
 
