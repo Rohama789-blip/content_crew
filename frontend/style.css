@@ -84,3 +84,17 @@ body{
   .stat-card,.surface-card,.history-card,.agent-detail{transition:transform .2s ease,box-shadow .2s ease}
   .stat-card:hover,.history-card:hover,.agent-detail:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(29,54,37,.09)}
 }
+
+
+/* Dark-mode form contrast fix */
+.brief-card textarea,
+.brief-card input {
+  background: var(--surface-2);
+  color: var(--ink);
+  caret-color: var(--ink);
+}
+.brief-card textarea::placeholder,
+.brief-card input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
